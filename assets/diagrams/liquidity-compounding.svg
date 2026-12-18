@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Liquidity compounding accounting</title>
+  <desc id="desc">Retained market fees of 67.532522 USDC are split into a 33.766261 USDC swap for tokens and 33.766260 USDC paired with those tokens into 23,700,420,580,315,860 liquidity units. One base unit remains. Compounding is gated by a 50 USDC threshold, a five minute TWAP, a one percent drift band and a 95 percent liquidity floor.</desc>
+  <style>
+    .bg { fill: #08080c; }
+    .card { fill: #101016; stroke: rgba(244,241,246,0.16); stroke-width: 1; }
+    .bar { fill: #2a2340; stroke: rgba(130,221,196,0.4); stroke-width: 1; }
+    .bar-a { fill: #ff3d97; }
+    .t-pink { fill: #ff70b2; }
+    .t-purple { fill: #c79bff; }
+    .bar-b { fill: #b06bff; }
+    .bar-c { fill: #6f7bff; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f4f1f6; }
+    .t-title { font-size: 19px; font-weight: 700; }
+    .t-sub { font-size: 11px; fill: #9e97a8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-lab { font-size: 11px; fill: #9e97a8; }
+    .t-big { font-size: 15px; font-weight: 640; }
+    .t-num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t-item { font-size: 12px; font-weight: 600; }
+    .t-val { font-size: 10px; fill: #82ddc4; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .arrow { stroke: #6f6a7c; stroke-width: 1.4; fill: none; }
+    .rule { stroke: rgba(244,241,246,0.14); stroke-width: 1; }
+    .t-foot { font-size: 10.5px; fill: #6f6a7c; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="760" height="430" rx="14"/>
+  <text class="t t-title" x="28" y="40">Compounding retained fees into locked liquidity</text>
+  <text class="t t-sub" x="28" y="60">One round · Arc Testnet</text>
+
+  <text class="t t-lab" x="28" y="94">Retained USDC before</text>
+  <text class="t t-big t-num" x="28" y="116">67.532522 USDC</text>
+  <text class="t t-lab" x="300" y="116">33.766261 swapped for tokens · 33.766260 paired into the position</text>
+
+  <rect class="bar" x="28" y="128" width="704" height="26" rx="5"/>
+  <rect class="bar-a" x="28" y="128" width="352" height="26" rx="5"/>
+  <rect class="bar-b" x="380" y="128" width="352" height="26" rx="5"/>
+
+  <path class="arrow" d="M204 158 V182"/>
+  <path class="arrow" d="M199.5 174 L204 184 L208.5 174"/>
+  <path class="arrow" d="M556 158 V182"/>
+  <path class="arrow" d="M551.5 174 L556 184 L560.5 174"/>
+
+  <rect class="card" x="28" y="190" width="334" height="86" rx="10"/>
+  <text class="t t-item t-pink" x="44" y="214">Internal swap</text>
+  <text class="t t-lab" x="44" y="234">USDC → tokens at the pool price</text>
+  <text class="t t-val" x="44" y="254">16,635,242.862621745621791683 tokens</text>
+  <text class="t t-lab" x="44" y="270">must return ≥ 95% of the fair amount</text>
+
+  <rect class="card" x="390" y="190" width="342" height="86" rx="10"/>
+  <text class="t t-item t-purple" x="406" y="214">Liquidity position</text>
+  <text class="t t-lab" x="406" y="234">full range, added to the locked position</text>
+  <text class="t t-val" x="406" y="254">23,700,420,580,315,860 units</text>
+  <text class="t t-lab" x="406" y="270">≥ 95% of the fair full-range liquidity</text>
+
+  <path class="rule" d="M28 300 H732"/>
+
+  <text class="t t-lab" x="28" y="326">Gates checked on chain</text>
+  <text class="t t-item" x="28" y="350">≥ 50 USDC retained</text>
+  <text class="t t-item" x="196" y="350">≥ 300 s TWAP</text>
+  <text class="t t-item" x="330" y="350">≤ 1% drift from TWAP</text>
+  <text class="t t-item" x="512" y="350">max 500 USDC per call</text>
+
+  <text class="t t-lab" x="28" y="378">Budget consumed</text>
+  <text class="t t-num t-val" x="140" y="378">67.532521 USDC</text>
+  <text class="t t-lab" x="290" y="378">Remaining</text>
+  <text class="t t-num t-val" x="372" y="378">0.000001 USDC</text>
+  <text class="t t-lab" x="500" y="378">trigger: external, not automatic</text>
+
+  <text class="t t-foot" x="28" y="412">tx 0xfc834491f743e4b9279bbc10cb7df4300cab3d72832b3cac4a2b3cefd95d2018 · verify: npm run verify:compounding</text>
+</svg>

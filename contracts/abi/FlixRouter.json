@@ -1,0 +1,503 @@
+[
+  {
+    "name": "factory",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "manager",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "usdc",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "usdcClaimId",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "hook",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "escrow",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "admin",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "timelock",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "platform",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "swapPaused",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "name": "spotPrice",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "uint160",
+        "name": "sqrtPriceX96"
+      }
+    ]
+  },
+  {
+    "name": "poolIdentity",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "tuple",
+        "name": "key",
+        "components": [
+          {
+            "type": "address",
+            "name": "currency0"
+          },
+          {
+            "type": "address",
+            "name": "currency1"
+          },
+          {
+            "type": "uint24",
+            "name": "fee"
+          },
+          {
+            "type": "int24",
+            "name": "tickSpacing"
+          },
+          {
+            "type": "address",
+            "name": "hooks"
+          }
+        ]
+      },
+      {
+        "type": "bytes32",
+        "name": "poolId"
+      },
+      {
+        "type": "address",
+        "name": "curve"
+      },
+      {
+        "type": "address",
+        "name": "issuer"
+      }
+    ]
+  },
+  {
+    "name": "quoteBuy",
+    "type": "function",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      },
+      {
+        "type": "address",
+        "name": "wallet"
+      },
+      {
+        "type": "uint256",
+        "name": "budget"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "tuple",
+        "components": [
+          {
+            "type": "bool",
+            "name": "isMarket"
+          },
+          {
+            "type": "uint256",
+            "name": "amountIn"
+          },
+          {
+            "type": "uint256",
+            "name": "principal"
+          },
+          {
+            "type": "uint256",
+            "name": "fee"
+          },
+          {
+            "type": "uint16",
+            "name": "feeBps"
+          },
+          {
+            "type": "uint256",
+            "name": "refund"
+          },
+          {
+            "type": "uint256",
+            "name": "amountOut"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "quoteSell",
+    "type": "function",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      },
+      {
+        "type": "address",
+        "name": "wallet"
+      },
+      {
+        "type": "uint256",
+        "name": "amount"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "tuple",
+        "components": [
+          {
+            "type": "bool",
+            "name": "isMarket"
+          },
+          {
+            "type": "uint256",
+            "name": "amountIn"
+          },
+          {
+            "type": "uint256",
+            "name": "principal"
+          },
+          {
+            "type": "uint256",
+            "name": "fee"
+          },
+          {
+            "type": "uint16",
+            "name": "feeBps"
+          },
+          {
+            "type": "uint256",
+            "name": "refund"
+          },
+          {
+            "type": "uint256",
+            "name": "amountOut"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "quoteBuyWithImpact",
+    "type": "function",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      },
+      {
+        "type": "address",
+        "name": "wallet"
+      },
+      {
+        "type": "uint256",
+        "name": "budget"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "tuple",
+        "components": [
+          {
+            "type": "bool",
+            "name": "isMarket"
+          },
+          {
+            "type": "uint256",
+            "name": "amountIn"
+          },
+          {
+            "type": "uint256",
+            "name": "principal"
+          },
+          {
+            "type": "uint256",
+            "name": "fee"
+          },
+          {
+            "type": "uint16",
+            "name": "feeBps"
+          },
+          {
+            "type": "uint256",
+            "name": "refund"
+          },
+          {
+            "type": "uint256",
+            "name": "amountOut"
+          },
+          {
+            "type": "uint256",
+            "name": "spotPriceX18"
+          },
+          {
+            "type": "uint256",
+            "name": "executionPriceX18"
+          },
+          {
+            "type": "uint256",
+            "name": "postPriceX18"
+          },
+          {
+            "type": "uint16",
+            "name": "priceImpactBps"
+          },
+          {
+            "type": "uint256",
+            "name": "poolUsdcLiquidity"
+          },
+          {
+            "type": "uint64",
+            "name": "sniperWindowEndsAt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "quoteSellWithImpact",
+    "type": "function",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      },
+      {
+        "type": "address",
+        "name": "wallet"
+      },
+      {
+        "type": "uint256",
+        "name": "amount"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "tuple",
+        "components": [
+          {
+            "type": "bool",
+            "name": "isMarket"
+          },
+          {
+            "type": "uint256",
+            "name": "amountIn"
+          },
+          {
+            "type": "uint256",
+            "name": "principal"
+          },
+          {
+            "type": "uint256",
+            "name": "fee"
+          },
+          {
+            "type": "uint16",
+            "name": "feeBps"
+          },
+          {
+            "type": "uint256",
+            "name": "refund"
+          },
+          {
+            "type": "uint256",
+            "name": "amountOut"
+          },
+          {
+            "type": "uint256",
+            "name": "spotPriceX18"
+          },
+          {
+            "type": "uint256",
+            "name": "executionPriceX18"
+          },
+          {
+            "type": "uint256",
+            "name": "postPriceX18"
+          },
+          {
+            "type": "uint16",
+            "name": "priceImpactBps"
+          },
+          {
+            "type": "uint256",
+            "name": "poolUsdcLiquidity"
+          },
+          {
+            "type": "uint64",
+            "name": "sniperWindowEndsAt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "MarketTrade",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "bytes32",
+        "name": "poolId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "wallet",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "token",
+        "indexed": true
+      },
+      {
+        "type": "bool",
+        "name": "buying"
+      },
+      {
+        "type": "uint256",
+        "name": "amountIn"
+      },
+      {
+        "type": "uint256",
+        "name": "amountOut"
+      }
+    ]
+  },
+  {
+    "name": "SwapPauseUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "bool",
+        "name": "paused"
+      }
+    ]
+  },
+  {
+    "name": "AdminUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "oldAdmin",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "newAdmin",
+        "indexed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="712" viewBox="0 0 760 712" role="img" aria-labelledby="title desc">
+  <title id="title">Flix token lifecycle</title>
+  <desc id="desc">Six stages: video upload and media commitment, token launch, USDC bonding curve trading, graduation into a Uniswap v4 pool, market trading with fee accrual, and issuer rewards plus liquidity compounding.</desc>
+  <style>
+    .bg { fill: #08080c; }
+    .card { fill: #101016; stroke: rgba(244,241,246,0.16); stroke-width: 1; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f4f1f6; }
+    .t-title { font-size: 19px; font-weight: 700; }
+    .t-sub { font-size: 11px; fill: #9e97a8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-step { font-size: 14px; font-weight: 640; }
+    .t-det { font-size: 11.5px; fill: #9e97a8; }
+    .t-num { font-size: 11px; font-weight: 700; fill: #ff3d97; }
+    .t-val { font-size: 11.5px; fill: #82ddc4; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .rail { stroke: #ff3d97; stroke-width: 2; fill: none; opacity: 0.55; }
+    .dot { fill: #ff3d97; }
+    .t-mono { font-size: 10.5px; fill: #6f6a7c; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="760" height="712" rx="14"/>
+  <text class="t t-title" x="28" y="40">Token lifecycle</text>
+  <text class="t t-sub" x="28" y="60">One token, six stages, Arc Testnet</text>
+
+  <path class="rail" d="M64 96 V640"/>
+
+  <!-- 1 -->
+  <circle class="dot" cx="64" cy="104" r="7"/>
+  <text class="t t-num" x="34" y="109">1</text>
+  <rect class="card" x="92" y="80" width="640" height="62" rx="10"/>
+  <text class="t t-step" x="108" y="106">Upload a video</text>
+  <text class="t t-det" x="108" y="126">The issuer publishes a video and its metadata; both payloads are attested off chain.</text>
+
+  <!-- 2 -->
+  <circle class="dot" cx="64" cy="200" r="7"/>
+  <text class="t t-num" x="34" y="205">2</text>
+  <rect class="card" x="92" y="176" width="640" height="76" rx="10"/>
+  <text class="t t-step" x="108" y="202">Launch the token</text>
+  <text class="t t-det" x="108" y="222">Factory verifies the EIP-712 media permit and deploys a token plus its curve as EIP-1167 clones.</text>
+  <text class="t t-val" x="108" y="240">metadataHash · mediaHash · issuerOf[token]</text>
+
+  <!-- 3 -->
+  <circle class="dot" cx="64" cy="312" r="7"/>
+  <text class="t t-num" x="34" y="317">3</text>
+  <rect class="card" x="92" y="288" width="640" height="90" rx="10"/>
+  <text class="t t-step" x="108" y="314">Trade on the bonding curve</text>
+  <text class="t t-det" x="108" y="334">USDC in, tokens out. 720,000,000 tokens are sold against a 4,800 USDC virtual reserve.</text>
+  <text class="t t-val" x="108" y="352">fee 0.95% → issuer 0.30 · referral 0.35 · platform 0.30</text>
+  <text class="t t-det" x="108" y="369">Anti-sniper: buy fee decays 50% → 0.95% over 10 s, issuer first buy exempt.</text>
+
+  <!-- 4 -->
+  <circle class="dot" cx="64" cy="434" r="7"/>
+  <text class="t t-num" x="34" y="439">4</text>
+  <rect class="card" x="92" y="410" width="640" height="90" rx="10"/>
+  <text class="t t-step" x="108" y="436">Graduate into a Uniswap v4 pool</text>
+  <text class="t t-det" x="108" y="456">The buy that empties the inventory refunds its excess and seeds the pool in the same transaction.</text>
+  <text class="t t-val" x="108" y="474">7,200.000002 USDC reserve → 7,000.000002 seeded + 200.000000 fee</text>
+  <text class="t t-det" x="108" y="491">280,000,000 tokens and the full-range position are locked under the hook.</text>
+
+  <!-- 5 -->
+  <circle class="dot" cx="64" cy="556" r="7"/>
+  <text class="t t-num" x="34" y="561">5</text>
+  <rect class="card" x="92" y="532" width="640" height="76" rx="10"/>
+  <text class="t t-step" x="108" y="558">Trade in the market</text>
+  <text class="t t-det" x="108" y="578">The router routes to the pool automatically. The hook charges 0.95% and keeps 0.20% for liquidity.</text>
+  <text class="t t-val" x="108" y="596">100.000000 USDC = 99.058940 principal + 0.941060 fee</text>
+
+  <!-- 6 -->
+  <circle class="dot" cx="64" cy="640" r="7"/>
+  <text class="t t-num" x="34" y="645">6</text>
+  <rect class="card" x="92" y="616" width="640" height="76" rx="10"/>
+  <text class="t t-step" x="108" y="642">Claim rewards and compound liquidity</text>
+  <text class="t t-det" x="108" y="662">Creator fees are claimable at any time. Retained liquidity fees become locked depth above 50 USDC.</text>
+  <text class="t t-val" x="108" y="680">122.888087 USDC claimed · 67.532521 USDC compounded</text>
+</svg>

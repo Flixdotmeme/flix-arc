@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600" role="img" aria-labelledby="title desc">
+  <title id="title">Flix Protocol architecture on Arc Testnet</title>
+  <desc id="desc">Wallets reach the protocol through the router. The factory issues curve and token clones, the curve settles USDC and seeds liquidity through the hook into the Uniswap v4 pool manager, and fees flow to a shared escrow.</desc>
+  <style>
+    .bg { fill: #08080c; }
+    .card { fill: #101016; stroke: rgba(244,241,246,0.16); stroke-width: 1; }
+    .card-brand { fill: #17131c; stroke: #ff3d97; stroke-width: 1.25; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f4f1f6; }
+    .t-title { font-size: 19px; font-weight: 700; }
+    .t-sub { font-size: 11px; fill: #9e97a8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-box { font-size: 13px; font-weight: 620; }
+    .t-mono { font-size: 11px; fill: #9e97a8; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t-label { font-size: 11px; fill: #b9b2c4; }
+    .t-pink { fill: #ff70b2; }
+    .t-mint { fill: #82ddc4; }
+    .flow { stroke: #6f6a7c; stroke-width: 1.4; fill: none; }
+    .flow-brand { stroke: #ff3d97; stroke-width: 1.6; fill: none; }
+    .flow-dash { stroke: #6f6a7c; stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="840" height="600" rx="14"/>
+
+  <text class="t t-title" x="28" y="40">Flix Protocol</text>
+  <text class="t t-sub" x="28" y="60">Architecture on Arc Testnet</text>
+
+  <!-- Wallet -->
+  <rect class="card-brand" x="28" y="86" width="176" height="58" rx="10"/>
+  <text class="t t-box" x="44" y="112">Wallet</text>
+  <text class="t t-label" x="44" y="130">issuer · trader</text>
+
+  <!-- Router -->
+  <rect class="card" x="300" y="86" width="216" height="58" rx="10"/>
+  <text class="t t-box" x="316" y="112">FlixRouter</text>
+  <text class="t t-label" x="316" y="130">single entrypoint</text>
+
+  <!-- Factory -->
+  <rect class="card" x="28" y="206" width="176" height="64" rx="10"/>
+  <text class="t t-box" x="44" y="232">HatchFactory</text>
+  <text class="t t-label" x="44" y="250">issuance · media permit</text>
+
+  <!-- Curve -->
+  <rect class="card" x="300" y="206" width="216" height="64" rx="10"/>
+  <text class="t t-box" x="316" y="232">HatchCurve</text>
+  <text class="t t-label" x="316" y="250">reserve · inventory · quotes</text>
+
+  <!-- Token -->
+  <rect class="card" x="28" y="322" width="176" height="58" rx="10"/>
+  <text class="t t-box" x="44" y="348">HatchToken</text>
+  <text class="t t-label" x="44" y="366">ERC-20 · EIP-2612</text>
+
+  <!-- Hook -->
+  <rect class="card" x="300" y="322" width="216" height="64" rx="10"/>
+  <text class="t t-box" x="316" y="348">IssuanceHook</text>
+  <text class="t t-label" x="316" y="366">fees · locked liquidity</text>
+
+  <!-- PoolManager -->
+  <rect class="card" x="612" y="206" width="200" height="64" rx="10"/>
+  <text class="t t-box" x="628" y="232">Uniswap v4</text>
+  <text class="t t-label" x="628" y="250">PoolManager</text>
+
+  <!-- Escrow -->
+  <rect class="card" x="300" y="440" width="216" height="70" rx="10"/>
+  <text class="t t-box" x="316" y="466">FlixFeeEscrow</text>
+  <text class="t t-label" x="316" y="484">creator · referral · platform</text>
+  <text class="t t-label" x="316" y="500">backs every payout</text>
+
+  <!-- USDC -->
+  <rect class="card" x="612" y="440" width="200" height="70" rx="10"/>
+  <text class="t t-box" x="628" y="466">USDC ERC-20</text>
+  <text class="t t-label" x="628" y="484">0x3600…0000 · 6 decimals</text>
+  <text class="t t-label" x="628" y="500">same asset as native gas</text>
+
+  <!-- wallet -> router -->
+  <path class="flow-brand" d="M204 115 H292"/>
+  <path class="flow-brand" d="M284 110 L294 115 L284 120"/>
+  <text class="t t-label" x="214" y="106">launch · buy · sell</text>
+
+  <!-- router -> curve -->
+  <path class="flow" d="M408 144 V198"/>
+  <path class="flow" d="M403 190 L408 200 L413 190"/>
+  <text class="t t-label" x="418" y="176">curve trades</text>
+
+  <!-- router -> pool -->
+  <path class="flow" d="M516 115 H712 V198"/>
+  <path class="flow" d="M707 190 L712 200 L717 190"/>
+  <text class="t t-label" x="558" y="106">market swaps</text>
+
+  <!-- factory -> curve -->
+  <path class="flow-dash" d="M204 238 H292"/>
+  <path class="flow-dash" d="M284 233 L294 238 L284 243"/>
+  <text class="t t-label" x="208" y="222">EIP-1167 clone</text>
+
+  <!-- factory -> token -->
+  <path class="flow-dash" d="M116 270 V314"/>
+  <path class="flow-dash" d="M111 306 L116 316 L121 306"/>
+
+  <!-- curve -> hook -->
+  <path class="flow" d="M408 270 V314"/>
+  <path class="flow" d="M403 306 L408 316 L413 306"/>
+  <text class="t t-label" x="418" y="296">seed liquidity</text>
+
+  <!-- hook -> pool -->
+  <path class="flow" d="M516 336 H566 V238 H604"/>
+  <path class="flow" d="M596 233 L606 238 L596 243"/>
+  <text class="t t-label" x="468" y="316">modifyLiquidity</text>
+
+  <!-- curve -> escrow -->
+  <path class="flow" d="M356 270 V432"/>
+  <path class="flow" d="M351 424 L356 434 L361 424"/>
+  <text class="t t-label" x="246" y="416">curve fees</text>
+
+  <!-- hook -> escrow -->
+  <path class="flow" d="M460 386 V432"/>
+  <path class="flow" d="M455 424 L460 434 L465 424"/>
+  <text class="t t-label" x="466" y="414">market fees</text>
+
+  <!-- escrow -> wallet -->
+  <path class="flow-brand" d="M300 476 H232 V115 H212"/>
+  <path class="flow-brand" d="M220 110 L210 115 L220 120"/>
+  <text class="t t-label t-pink" x="240" y="464">creator fees</text>
+
+  <!-- usdc rail -->
+  <path class="flow" d="M516 476 H604"/>
+  <text class="t t-label" x="524" y="468">payouts</text>
+
+  <!-- legend -->
+  <rect class="card" x="28" y="418" width="176" height="118" rx="10"/>
+  <text class="t t-sub" x="44" y="440">Legend</text>
+  <path class="flow" d="M44 458 H76"/>
+  <text class="t t-label" x="86" y="462">protocol call</text>
+  <path class="flow-dash" d="M44 482 H76"/>
+  <text class="t t-label" x="86" y="486">clone deploy</text>
+  <path class="flow-brand" d="M44 506 H76"/>
+  <text class="t t-label t-pink" x="86" y="510">USDC flow</text>
+
+  <text class="t t-mono" x="28" y="572">Addresses and runtime code hashes: contracts/deployments/  ·  verify: npm run verify:arc</text>
+</svg>

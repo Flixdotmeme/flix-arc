@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Selling a Flix token with an exact-amount permit</title>
+  <desc id="desc">A seller with no router allowance signs an EIP-2612 permit for exactly the amount sold. The router applies it and the transfer consumes it, so the allowance is zero again. A second path approves first and sells in a separate transaction.</desc>
+  <style>
+    .bg { fill: #08080c; }
+    .card { fill: #101016; stroke: rgba(244,241,246,0.16); stroke-width: 1; }
+    .pill { fill: #1a1a24; stroke: rgba(244,241,246,0.18); stroke-width: 1; }
+    .pill-brand { fill: #1e1421; stroke: #ff3d97; stroke-width: 1.2; }
+    .pill-mint { fill: #0f1c19; stroke: rgba(130,221,196,0.5); stroke-width: 1.2; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f4f1f6; }
+    .t-title { font-size: 19px; font-weight: 700; }
+    .t-sub { font-size: 11px; fill: #9e97a8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-lane { font-size: 12px; font-weight: 640; fill: #ff70b2; }
+    .t-lane2 { font-size: 12px; font-weight: 640; fill: #9e97a8; }
+    .t-pill { font-size: 11.5px; font-weight: 600; }
+    .t-note { font-size: 10.5px; fill: #9e97a8; }
+    .t-mono { font-size: 11px; fill: #82ddc4; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .arrow { stroke: #6f6a7c; stroke-width: 1.4; fill: none; }
+    .rule { stroke: rgba(244,241,246,0.14); stroke-width: 1; }
+    .t-foot { font-size: 10.5px; fill: #6f6a7c; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="760" height="430" rx="14"/>
+  <text class="t t-title" x="28" y="40">Selling without a standing approval</text>
+  <text class="t t-sub" x="28" y="60">Exact-amount permit · Arc Testnet</text>
+
+  <!-- lane 1 -->
+  <text class="t t-lane" x="28" y="96">PATH 1 · one transaction</text>
+  <rect class="pill-brand" x="28" y="106" width="150" height="46" rx="8"/>
+  <text class="t t-pill" x="44" y="126">Sign permit</text>
+  <text class="t t-note" x="44" y="142">value = amount sold</text>
+
+  <rect class="pill" x="204" y="106" width="164" height="46" rx="8"/>
+  <text class="t t-pill" x="220" y="126">sellWithPermit</text>
+  <text class="t t-note" x="220" y="142">router applies the permit</text>
+
+  <rect class="pill" x="394" y="106" width="164" height="46" rx="8"/>
+  <text class="t t-pill" x="410" y="126">transferFrom</text>
+  <text class="t t-note" x="410" y="142">consumes the allowance</text>
+
+  <rect class="pill-mint" x="584" y="106" width="148" height="46" rx="8"/>
+  <text class="t t-pill" x="600" y="126">Allowance = 0</text>
+  <text class="t t-note" x="600" y="142">nothing to revoke</text>
+
+  <path class="arrow" d="M178 129 H196"/><path class="arrow" d="M190 124.5 L198 129 L190 133.5"/>
+  <path class="arrow" d="M368 129 H386"/><path class="arrow" d="M380 124.5 L388 129 L380 133.5"/>
+  <path class="arrow" d="M558 129 H576"/><path class="arrow" d="M570 124.5 L578 129 L570 133.5"/>
+
+  <text class="t t-note" x="28" y="176">The seller never approved the router, and the approval used for this trade cannot be reused.</text>
+
+  <path class="rule" d="M28 196 H732"/>
+
+  <!-- lane 2 -->
+  <text class="t t-lane2" x="28" y="228">PATH 2 · two transactions</text>
+  <rect class="pill" x="28" y="238" width="150" height="46" rx="8"/>
+  <text class="t t-pill" x="44" y="258">Approve</text>
+  <text class="t t-note" x="44" y="274">any amount the seller wants</text>
+
+  <rect class="pill" x="204" y="238" width="164" height="46" rx="8"/>
+  <text class="t t-pill" x="220" y="258">sell</text>
+  <text class="t t-note" x="220" y="274">second transaction</text>
+
+  <rect class="pill" x="394" y="238" width="338" height="46" rx="8"/>
+  <text class="t t-pill" x="410" y="258">Remaining allowance stays until spent or revoked</text>
+  <text class="t t-note" x="410" y="274">use this only when the wallet cannot sign an EIP-2612 permit</text>
+
+  <path class="arrow" d="M178 261 H196"/><path class="arrow" d="M190 256.5 L198 261 L190 265.5"/>
+
+  <path class="rule" d="M28 310 H732"/>
+
+  <text class="t t-lane2" x="28" y="340">OBSERVED IN THE WALKTHROUGH</text>
+  <text class="t t-note" x="28" y="362">Sold</text>
+  <text class="t t-mono" x="150" y="362">707,721,638.709660553946373422 tokens</text>
+  <text class="t t-note" x="28" y="384">Router allowance before / after</text>
+  <text class="t t-mono" x="230" y="384">0 / 0</text>
+  <text class="t t-note" x="300" y="384">at blocks 77,715,332 and 77,715,334</text>
+
+  <text class="t t-foot" x="28" y="414">tx 0xae066116c68b0d0e3aa55bd320417488e3481e9102fcd1ad6462605ef91f9bd0 · verify: npm run verify:permit</text>
+</svg>

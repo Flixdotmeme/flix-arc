@@ -1,0 +1,478 @@
+[
+  {
+    "name": "manager",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "usdc",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "escrow",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "router",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "timelock",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "admin",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "platform",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "hook",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "mediaAttestor",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "curveDeployer",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "virtualUsdc",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "graduationFee",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "targetPrincipal",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint256"
+      }
+    ]
+  },
+  {
+    "name": "sniperWindowSeconds",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint32"
+      }
+    ]
+  },
+  {
+    "name": "maxSniperFeeBps",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "uint16"
+      }
+    ]
+  },
+  {
+    "name": "metadataBaseUri",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "name": "launchPaused",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [],
+    "outputs": [
+      {
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "name": "issuerOf",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "curveOf",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "address"
+      }
+    ]
+  },
+  {
+    "name": "isCurve",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "curve"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "bool"
+      }
+    ]
+  },
+  {
+    "name": "metadataHash",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "bytes32"
+      }
+    ]
+  },
+  {
+    "name": "mediaHash",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "bytes32"
+      }
+    ]
+  },
+  {
+    "name": "launches",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "issuer"
+      },
+      {
+        "type": "bytes32",
+        "name": "operationId"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "address",
+        "name": "token"
+      },
+      {
+        "type": "bytes32",
+        "name": "inputHash"
+      }
+    ]
+  },
+  {
+    "name": "quoteFirstBuy",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "budget"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "uint256",
+        "name": "principal"
+      },
+      {
+        "type": "uint256",
+        "name": "fee"
+      },
+      {
+        "type": "uint256",
+        "name": "tokens"
+      },
+      {
+        "type": "uint256",
+        "name": "refund"
+      }
+    ]
+  },
+  {
+    "name": "permitDigest",
+    "type": "function",
+    "stateMutability": "view",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "issuer"
+      },
+      {
+        "type": "bytes32",
+        "name": "operationId"
+      },
+      {
+        "type": "string",
+        "name": "name"
+      },
+      {
+        "type": "string",
+        "name": "symbol"
+      },
+      {
+        "type": "bytes32",
+        "name": "metadata"
+      },
+      {
+        "type": "bytes32",
+        "name": "media"
+      },
+      {
+        "type": "uint256",
+        "name": "deadline"
+      }
+    ],
+    "outputs": [
+      {
+        "type": "bytes32"
+      }
+    ]
+  },
+  {
+    "name": "Issued",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "bytes32",
+        "name": "operationId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "issuer",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "token",
+        "indexed": true
+      },
+      {
+        "type": "bytes32",
+        "name": "metadataHash"
+      },
+      {
+        "type": "bytes32",
+        "name": "mediaHash"
+      }
+    ]
+  },
+  {
+    "name": "TokenMetadataUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "token",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "issuer",
+        "indexed": true
+      },
+      {
+        "type": "bytes32",
+        "name": "metadataHash"
+      }
+    ]
+  },
+  {
+    "name": "LaunchPauseUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "bool",
+        "name": "paused"
+      }
+    ]
+  },
+  {
+    "name": "MediaAttestorUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "oldAttestor",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "newAttestor",
+        "indexed": true
+      }
+    ]
+  },
+  {
+    "name": "MetadataBaseUriUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "string",
+        "name": "newBaseUri"
+      }
+    ]
+  },
+  {
+    "name": "SniperProtectionUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint32",
+        "name": "windowSeconds"
+      },
+      {
+        "type": "uint16",
+        "name": "maxFeeBps"
+      }
+    ]
+  },
+  {
+    "name": "AdminUpdated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "oldAdmin",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "newAdmin",
+        "indexed": true
+      }
+    ]
+  }
+]

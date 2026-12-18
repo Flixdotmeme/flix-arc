@@ -1,0 +1,49 @@
+# Notice
+
+This repository contains independent, publicly released material about the Flix
+Protocol on Arc Testnet.
+
+## Original work
+
+The following are original work for this repository and are MIT licensed:
+
+- `sdk/` — the read-only TypeScript SDK
+- `verification/` — verification tools and the committed evidence snapshot
+- `examples/` — runnable examples
+- `tests/` — the offline test suite
+- `contracts/interfaces/` — Solidity interfaces describing the deployed protocol
+- `contracts/abi/` — ABI files generated from those interfaces
+- `contracts/deployments/` — deployment manifests
+- `docs/`, `snippets/`, `assets/` — documentation, excerpts and diagrams
+
+## Protocol code
+
+The `contracts/interfaces/` files describe the external surface of contracts
+deployed on Arc Testnet. The implementation of those contracts is not part of
+this repository.
+
+Excerpts in `snippets/` are short quotations of the deployed implementation,
+included to explain a design decision, each attributed to the contract it comes
+from. They are not a complete implementation and cannot be assembled into one.
+
+## Third-party components
+
+| Component | Used for | Licence |
+| --- | --- | --- |
+| [viem](https://github.com/wevm/viem) | Ethereum client used by the SDK and tools | MIT |
+| [TypeScript](https://github.com/microsoft/TypeScript) | type checking and build | Apache-2.0 |
+| [Uniswap v4](https://github.com/Uniswap/v4-core) | pool manager and hook interface the protocol integrates with | BUSL-1.1 / GPL-2.0 (as published by Uniswap) |
+| [Solmate](https://github.com/transmissions11/solmate) | ERC-20 base used by the deployed token, referenced only in documentation | AGPL-3.0 |
+
+No third-party source code is copied into this repository. The interfaces are
+written for this repository against the public ABI, and the Solidity files
+declare `SPDX-License-Identifier: MIT`.
+
+Uniswap v4 and Solmate are referenced as deployed dependencies. Their licences
+apply to their own code, which is not redistributed here.
+
+## Brand
+
+The Flix name, the logo in `assets/brand/`, the colour system and the product
+name are Flix property. They are included so that this repository can present the
+project it documents. They are not covered by the MIT licence above.

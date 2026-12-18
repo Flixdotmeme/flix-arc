@@ -1,0 +1,34 @@
+{
+  "network": "Arc Testnet",
+  "chainId": 5042002,
+  "rpcUrl": "https://rpc.testnet.arc.io",
+  "explorer": "https://explorer.testnet.arc.io",
+  "deploymentBlock": 77654539,
+  "usdc": "0x3600000000000000000000000000000000000000",
+  "factory": "0x67f830599A65A44aa62CDbAfefe3d234c4ece060",
+  "router": "0x0F705bd2C6FeaEB8Dd8A2B530Aa81B1ccaf0Ef51",
+  "hook": "0x462F27AC1E423285A97Fd93de57a05af25ee6aCc",
+  "escrow": "0xace2705227E06F7Ef4AD7f56847B1e69eD7b0475",
+  "poolManager": "0x8366a39CC670B4001A1121B8F6A443A643e40951",
+  "runtimeCodeHashes": {
+    "factory": "0xff1ad1254a67d2ebdec500c639ced2b8ac36c36c9be8400e6c602819d1a037e1",
+    "router": "0xb3a342d9a5e3dfc93461b15f1e54e0ac97c6e803e7d49c7956aeb79de4b2f5e4",
+    "hook": "0x6eadcc07c72a87eb0b567b99181f116d0ff5e5c6955fc2242350001d294dd6ed",
+    "escrow": "0x87ee32fb2da4cde5081ba7991e6815f0ae34a4ff2f199ea3b72d6540b9ed121b"
+  },
+  "economics": {
+    "virtualUsdc": "4800000000",
+    "targetPrincipal": "7200000000",
+    "graduationFee": "200000000",
+    "tradeFeeBps": 95,
+    "liquidityRetentionBps": 20,
+    "issuerRewardBps": 30,
+    "referralPoolBps": 35,
+    "platformBps": 10,
+    "minCompoundUsdc": "50000000",
+    "maxCompoundUsdcPerCall": "500000000",
+    "minTwapWindowSeconds": 300,
+    "sniperWindowSeconds": 10,
+    "maxSniperFeeBps": 5000
+  }
+}

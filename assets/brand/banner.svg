@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">Flix - video-native token markets on Arc</title>
+  <desc id="desc">Flix wordmark with a play glyph, the tagline Video-native token markets on Arc, and a line naming USDC and Uniswap v4.</desc>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff3d97" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#ff3d97" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ff3d97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff62ab"/>
+      <stop offset="100%" stop-color="#e4247d"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6c9de"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+
+  <rect width="1200" height="380" fill="#08080c"/>
+  <ellipse cx="300" cy="120" rx="420" ry="260" fill="url(#glow)"/>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="18" fill="none" stroke="rgba(244,241,246,0.10)"/>
+
+  <!-- mark: play glyph inside a rounded square -->
+  <rect x="96" y="118" width="120" height="120" rx="30" fill="url(#mark)"/>
+  <path d="M146 154 L194 178 L146 202 Z" fill="#09090d"/>
+
+  <text class="t" x="256" y="216" font-size="112" font-weight="800" fill="url(#word)" letter-spacing="-3">Flix</text>
+
+  <text class="t" x="100" y="292" font-size="25" fill="#f4f1f6">Video-native token markets on Arc</text>
+  <text class="t" x="100" y="326" font-size="17" fill="#9e97a8">USDC trading · automatic Uniswap v4 graduation · on-chain issuer rewards</text>
+</svg>

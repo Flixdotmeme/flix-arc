@@ -1,0 +1,43 @@
+{
+  "name": "@flixdotmeme/flix-arc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flix public protocol interfaces, read-only TypeScript SDK and Arc Testnet verification tools",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm run test && npm run check:docs && npm run check:hygiene",
+    "check:docs": "node tools/check-docs.ts",
+    "check:hygiene": "node tools/check-hygiene.ts",
+    "verify:arc": "node verification/verify-arc.ts",
+    "verify:deployment": "node verification/verify-deployment.ts",
+    "verify:lifecycle": "node verification/verify-lifecycle.ts",
+    "verify:settlement": "node verification/verify-settlement.ts",
+    "verify:permit": "node verification/verify-permit.ts",
+    "verify:rewards": "node verification/verify-rewards.ts",
+    "verify:compounding": "node verification/verify-compounding.ts",
+    "example:token": "node examples/inspect-token.ts",
+    "example:curve": "node examples/read-curve.ts",
+    "example:quote": "node examples/quote-trade.ts",
+    "example:allowance": "node examples/inspect-allowance.ts",
+    "example:transaction": "node examples/decode-transaction.ts",
+    "example:pool": "node examples/read-pool-depth.ts",
+    "example:rewards": "node examples/read-issuer-rewards.ts",
+    "evidence:capture": "node tools/capture-evidence.ts",
+    "abi:generate": "node tools/generate-abis.ts",
+    "manifest:generate": "node tools/generate-manifests.ts"
+  },
+  "dependencies": {
+    "viem": "^2.58.14"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-labelledby="title desc">
+  <title id="title">Where 100 USDC goes in a Flix market purchase</title>
+  <desc id="desc">A 100 USDC purchase splits into 99.058940 USDC of trading principal and 0.941060 USDC of fee. The fee splits into 0.198117 liquidity, 0.297176 issuer, 0.346706 referral pool and 0.099061 platform.</desc>
+  <style>
+    .bg { fill: #08080c; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #f4f1f6; }
+    .t-title { font-size: 19px; font-weight: 700; }
+    .t-sub { font-size: 11px; fill: #9e97a8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .t-big { font-size: 15px; font-weight: 640; }
+    .t-lab { font-size: 11px; fill: #9e97a8; }
+    .t-num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .t-amt { font-size: 12px; fill: #f4f1f6; }
+    .principal { fill: #2a2340; stroke: rgba(130,221,196,0.45); stroke-width: 1; }
+    .fee { fill: #ff3d97; }
+    .liq { fill: #ff70b2; }
+    .iss { fill: #b06bff; }
+    .ref { fill: #6f7bff; }
+    .pla { fill: #5a6079; }
+    .rule { stroke: rgba(244,241,246,0.14); stroke-width: 1; }
+    .t-mono { font-size: 10.5px; fill: #6f6a7c; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="760" height="470" rx="14"/>
+  <text class="t t-title" x="28" y="40">Where 100 USDC goes</text>
+  <text class="t t-sub" x="28" y="60">One market purchase, Arc Testnet</text>
+
+  <text class="t t-lab" x="28" y="96">Wallet pays</text>
+  <text class="t t-big t-num" x="28" y="118">100.000000 USDC</text>
+
+  <rect class="principal" x="28" y="130" width="673.6" height="34" rx="5"/>
+  <rect class="fee" x="703.6" y="130" width="6.4" height="34" rx="2"/>
+
+  <text class="t t-lab t-num" x="40" y="153">principal 99.058940</text>
+  <path class="rule" d="M706 130 L706 108 L636 108"/>
+  <text class="t t-lab" x="640" y="104">fee 0.941060</text>
+
+  <text class="t t-lab" x="28" y="200">Trading fee</text>
+  <text class="t t-big t-num" x="28" y="222">0.941060 USDC</text>
+  <text class="t t-lab" x="732" y="222" text-anchor="end">0.95% of 99.058940</text>
+
+  <rect class="liq" x="28" y="238" width="143.16" height="30" rx="4"/>
+  <rect class="iss" x="171.16" y="238" width="214.76" height="30" rx="4"/>
+  <rect class="ref" x="385.92" y="238" width="250.54" height="30" rx="4"/>
+  <rect class="pla" x="636.46" y="238" width="71.6" height="30" rx="4"/>
+
+  <path class="rule" d="M28 292 H732"/>
+
+  <rect class="liq" x="28" y="312" width="12" height="12" rx="3"/>
+  <text class="t t-amt" x="52" y="323">Permanent liquidity</text>
+  <text class="t t-amt t-num" x="400" y="323">0.198117 USDC</text>
+  <text class="t t-lab" x="732" y="323" text-anchor="end">21.1% of fee</text>
+
+  <rect class="iss" x="28" y="344" width="12" height="12" rx="3"/>
+  <text class="t t-amt" x="52" y="355">Issuer rewards</text>
+  <text class="t t-amt t-num" x="400" y="355">0.297176 USDC</text>
+  <text class="t t-lab" x="732" y="355" text-anchor="end">31.6% of fee</text>
+
+  <rect class="ref" x="28" y="376" width="12" height="12" rx="3"/>
+  <text class="t t-amt" x="52" y="387">Referral pool</text>
+  <text class="t t-amt t-num" x="400" y="387">0.346706 USDC</text>
+  <text class="t t-lab" x="732" y="387" text-anchor="end">36.8% of fee</text>
+
+  <rect class="pla" x="28" y="408" width="12" height="12" rx="3"/>
+  <text class="t t-amt" x="52" y="419">Platform</text>
+  <text class="t t-amt t-num" x="400" y="419">0.099061 USDC</text>
+  <text class="t t-lab" x="732" y="419" text-anchor="end">10.5% of fee</text>
+
+  <text class="t t-mono" x="28" y="452">tx 0xe39e953a35edc64f38c9535e0c67e9455d5cfea34a6ae5883dfaaeeda8c92bf6 · verify: npm run verify:settlement</text>
+</svg>
